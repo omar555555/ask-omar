@@ -1,0 +1,13 @@
+HTTP/1.1 200 OK
+Date: Wed, 18 Nov 2026 17:38:25 GMT
+Content-Type: text/html; charset=utf-8
+Transfer-Encoding: chunked
+Connection: keep-alive
+Link: </omar.png>; rel=preload; as="image", </omar-hero.png>; rel=preload; as="image"; fetchpriority="high"
+Vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch, Next-Url, X-Vinext-Interception-Context, X-Vinext-Mounted-Slots, X-Vinext-Rsc-Render-Mode
+Report-To: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ZyjaNAeAZ%2BhElRg1vml4QfHk9Ygsvlc1K%2F8BetypvpGR%2FM%2BjVN4EIFSYdTCsiugit1r2QZ0FPExC4kNNV8P%2BQW1uiMA2K2P8RCDvFtE4vhmglXZqyPc90wrUZr4HDYWj%2FVh5NylLnHcFvicGwOcUgoO8yTkWJOSKWQBlJXW0brec"}]}
+Nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+Server: cloudflare
+CF-RAY: a5c8bfaed9b7dc8c-FRA
+alt-svc: h3=":443"; ma=86400
+
