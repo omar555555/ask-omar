@@ -1,0 +1,224 @@
+[
+  {
+    "id": "pfe-aviation-public-5",
+    "title": "Airline BI project · source summary",
+    "source": "Airline BI project report · p. 5",
+    "topic": "aviation",
+    "text": "Formats et anomalies des sources : vols (Excel), types de vols (CSV), aéroports (JSON) et tarifs (Microsoft Access). Le diagnostic relève des retards négatifs, des colonnes temporelles redondantes, des incohérences de casse et des problèmes d’encodage. The source audit identified negative delays, redundant date columns, inconsistent casing and encoding issues. The four source formats were Excel, CSV, JSON and Microsoft Access."
+  },
+  {
+    "id": "pfe-aviation-public-10",
+    "title": "Airline BI project · source summary",
+    "source": "Airline BI project report · p. 10",
+    "topic": "aviation",
+    "text": "Sept indicateurs dans Metabase sont alimentés par un entrepôt PostgreSQL. Les tableaux de bord couvrent les retards, le trafic passagers et les revenus. Seven dashboard indicators cover delays, passenger traffic and revenue, with filters for period, destination and flight type."
+  },
+  {
+    "id": "pfe-aviation-schema",
+    "title": "Flight warehouse star schema",
+    "source": "Airline BI project presentation · p. 7",
+    "topic": "aviation",
+    "text": "The star schema has one row per flight per date in FACT_FLIGHTS. Dimensions cover date, airport, type of flight, price and reason for delay. The airport dimension serves departure and arrival roles. Schéma en étoile : une ligne par vol et par date, dimensions date, aéroport, type de vol, tarif et cause de retard. La dimension aéroport sert au départ et à l’arrivée."
+  },
+  {
+    "id": "pfe-mercedes-report",
+    "title": "Spare Parts Analytics and Machine Learning",
+    "source": "Mercedes project summary · p. 1",
+    "topic": "mercedes",
+    "text": "The spare-parts project trained sales forecasting models and a classifier for types of stock movements. KPIs and a six-page Power BI report were used for inventory reporting. The project report distinguishes historical seasonality and actual movements, current purchase and placement recommendations, and seasonal forecasts for 2026. The model evaluation page was documented as a proposal. Prévision des ventes, classification des mouvements, recommandations d’achat et d’emplacement, saisonnalité historique et prévisions saisonnières 2026.",
+    "asset": "report"
+  },
+  {
+    "id": "pfe-vision-interface",
+    "title": "Streamlit research prototype",
+    "source": "Computer vision internship report · p. 23",
+    "topic": "vision",
+    "text": "The Streamlit research demo accepts JPEG and PNG images and displays detected regions with bounding boxes and prediction confidence scores. Clinical validation was outside the prototype scope. L’interface Streamlit accepte les images JPEG et PNG et affiche les régions détectées avec des cadres et des scores de confiance."
+  },
+  {
+    "id": "pfe-vision-annotations",
+    "title": "Roboflow annotations and evaluation",
+    "source": "Computer vision internship report · pp. 20–22 and 28, and project account",
+    "topic": "vision",
+    "text": "Omar selected and annotated images in Roboflow with bounding boxes, augmented the data, trained YOLOv8 and documented missed detections. The report discusses precision, recall and confusion matrices. Annotation des images dans Roboflow, augmentation, entraînement YOLOv8 et évaluation à l’aide de matrices de confusion. Labeled object detection dataset / jeu de données annoté.",
+    "asset": "dataset"
+  },
+  {
+    "id": "pfe-defenses-services",
+    "title": "Academic defense scheduling · Five microservices",
+    "source": "Gestion automatisée des soutenances · slide 6",
+    "topic": "defenses",
+    "text": "The academic defense scheduling project (gestion automatisée des soutenances) splits its microservices into five responsibilities: M1 students and supervisors (étudiants et encadrants), M2 logistics for rooms and time slots (salles et créneaux), M3 orchestration and scheduling (planification), M4 juries and grades (jurys et notes), and M5 results and deliberations (résultats et délibérations). The slide shows a separate MongoDB database for each service. Omar contributed to the React interface for rooms, slots and reservations."
+  },
+  {
+    "id": "pfe-defenses-stack",
+    "title": "Academic defense scheduling · Technical stack",
+    "source": "Gestion automatisée des soutenances · slide 9",
+    "topic": "defenses",
+    "text": "Microservices architecture and stack (architecture, technologies, outils) for the defense scheduling project: Spring Boot 3, Java 17, Spring Data MongoDB, OpenFeign and Maven on the backend. The React SPA uses Vite, Material UI, Axios and React Context API. The presentation describes a shell application for modular integration."
+  },
+  {
+    "id": "pfe-defenses-demo",
+    "title": "Academic defense scheduling · Walkthrough",
+    "source": "Gestion automatisée des soutenances · demo video",
+    "topic": "defenses",
+    "text": "The video demo for the defense scheduling microservices project shows the sign-in screen, student and supervisor lists, room availability, planning a defense, and assigning juries to defenses. La vidéo de démonstration des soutenances présente la connexion, les listes d’étudiants et d’encadrants, les disponibilités par salle, la planification et l’affectation des jurys.",
+    "asset": "video"
+  },
+  {
+    "id": "last-day-workflow",
+    "title": "Last Day · Morning and evening workflow",
+    "source": "Last Day project report · §§1–2",
+    "topic": "last-day",
+    "text": "Last Day is Omar’s mobile chatbot prototype, built using Flutter in Android Studio. Last Day est le prototype de chatbot mobile d’Omar. Last Day is a Flutter/Dart Android reflection app with a Home screen, Morning Reflection and Evening Reflection. In the morning users write intentions. In the evening Lumi uses those intentions as context to reflect on what happened, suggest a practical next step and ask follow-up questions. Morning intentions / intentions du matin, evening reflection / bilan du soir, companion / compagnon Lumi."
+  },
+  {
+    "id": "last-day-storage",
+    "title": "Last Day · Storage and chat state",
+    "source": "Last Day project report · §§2–3, 9",
+    "topic": "last-day",
+    "text": "The Flutter app uses shared_preferences to save the morning reflection under morningReflection. A revision stores morningDate to distinguish today’s entry from older ones. The evening interface passes conversation history to the service, shows a loading state and uses auto-scroll. The report describes evening chat history as held in page memory and lists persistent daily history as remaining work. Stockage local, historique, sauvegarde, date, mémoire."
+  },
+  {
+    "id": "last-day-architecture",
+    "title": "Last Day · Flutter and AI stack",
+    "source": "Last Day project report · §§3, 5–7",
+    "topic": "last-day",
+    "text": "Last Day uses Flutter, Dart, Material widgets and the http package for JSON requests. The original chatbot used OpenAI Chat Completions with gpt-4o-mini. The migration targeted Google Gemini generateContent with gemini-2.5-flash and mapped the assistant role to Gemini’s model role. At report time the app was running on Android, but a successful Gemini API response had not been verified. The proposed server-side proxy is future work. Technologies, architecture, migration, fournisseur, clé Gemini, intégration."
+  },
+  {
+    "id": "last-day-debugging",
+    "title": "Last Day · Flutter setup and blockers",
+    "source": "Last Day project report · §§6, 8–11",
+    "topic": "last-day",
+    "text": "The report records a working build with Flutter 3.35.6 stable and Dart 3.9.2, resolved dependencies, successful assembleDebug, APK installation and app launch on an Android emulator. The earlier Flutter path used a nested SDK with Dart 3.9 beta. The report logs OpenAI HTTP 429 (exhausted credits) and a Gemini runtime configuration error. A non-empty local configuration value did not prove the app read it. The report identifies next steps as verifying the API path, testing follow-up replies and persisting chat history. Erreurs, dépannage, émulateur, build, tests."
+  },
+  {
+    "id": "last-day-video",
+    "title": "Last Day · Android app walkthrough",
+    "source": "Last Day demo video · full walkthrough",
+    "topic": "last-day",
+    "text": "The Last Day demo starts on the Android home screen and shows Morning Reflection and Evening Reflection. Later it shows a multi-turn Lumi conversation, user messages and displayed assistant replies. The footage confirms the conversational UI displays replies. The screens do not identify which provider generated those replies. Démo vidéo Android, accueil, réflexions, échanges avec Lumi.",
+    "asset": "video"
+  },
+  {
+    "id": "mercedes-walkthrough",
+    "title": "Mercedes-Benz · Power BI walkthrough",
+    "source": "Mercedes-Benz Power BI walkthrough · full video",
+    "topic": "mercedes",
+    "text": "The Mercedes-Benz spare-parts walkthrough shows the Power BI inventory dashboard, page navigation, filters, headline metrics, visualisations and item-level tables. It documents the decision-support interface and how a user can explore the ERP-based data. The project summary separately documents forecasting, classification and the 5,652 references. Démo vidéo, rapport Power BI, filtres, indicateurs, tableaux de pièces, stocks, ventes, navigation.",
+    "asset": "video"
+  },
+  {
+    "id": "aviation-stack",
+    "title": "Airline BI · Technology stack",
+    "source": "Airline BI presentation · pp. 2, 5, 6, 9–10",
+    "topic": "aviation",
+    "asset": "presentation",
+    "text": "KNIME cleans and combines Excel, CSV, JSON and Microsoft Access source files. PostgreSQL stores the star-schema warehouse. Metabase visualises seven KPIs. Technologie, outils, pile, stack, KNIME, Metabase, PostgreSQL."
+  },
+  {
+    "id": "vision-evaluation",
+    "title": "YOLO benchmark",
+    "source": "versions yolo performances.docx · benchmark table",
+    "topic": "vision",
+    "text": "YOLO metrics in recall / precision / accuracy / F1 order: YOLOv5 0.390 / 0.281 / 0.195 / 0.327; YOLOv8 0.389 / 0.602 / 0.310 / 0.472; YOLOv9 0.3421 / 0.5372 / 0.2642 / 0.4162; YOLOv11 0.3474 / 0.5946 / 0.3509 / 0.4382; YOLOv12 0.3474 / 0.5546 / 0.2716 / 0.4275. Evaluation split and model sizes were not specified. Performance, results, recall, rappel, précision, exactitude, comparaison, metrics."
+  },
+  {
+    "id": "mercedes-ai-analysis",
+    "title": "Mercedes-Benz · Analyse IA",
+    "source": "Power BI dashboard · Analyse IA",
+    "topic": "mercedes",
+    "asset": "dashboard",
+    "text": "The Analyse IA tab shows prediction confidence and validation alerts, including parts flagged for review. Confidence is distinct from measured model accuracy. AI analysis, analyse IA, tableau de bord, performance."
+  },
+  {
+    "id": "defenses-presentation",
+    "title": "Academic defense scheduling · Presentation",
+    "source": "Gestion automatisée des soutenances · project presentation",
+    "topic": "defenses",
+    "asset": "presentation",
+    "text": "The defense scheduling project PowerPoint contains the five-service responsibilities on slide 6 and the technology stack on slide 9. Présentation, diapositives, soutenances."
+  },
+  {
+    "id": "last-day-report",
+    "title": "Last Day · Project report",
+    "source": "Last Day project report · sections 1–11",
+    "topic": "last-day",
+    "asset": "report",
+    "text": "The Last Day DOCX describes the morning and evening reflection workflow, Flutter architecture, Android build and OpenAI and Gemini integration history. Rapport, projet, problèmes et dépannage."
+  },
+  {
+    "id": "animation-video",
+    "title": "Mystical Knights · Demo",
+    "source": "Mystical Knights · 3D animated short",
+    "topic": "animation",
+    "asset": "video",
+    "text": "Video of the Mystical Knights 3D knight duel animated in 3ds Max."
+  },
+  {
+    "id": "aviation-video",
+    "title": "Airline BI · Demo",
+    "source": "Airline BI · Project walkthrough",
+    "topic": "aviation",
+    "asset": "video",
+    "text": "Video of the airline BI project, with data workflows and dashboards."
+  },
+  {
+    "id": "municipal-overview",
+    "title": "SGII · Scope and users",
+    "source": "Municipal intervention management · PDF pp. 5–9",
+    "topic": "software",
+    "text": "SGII is a team-built academic web application for geolocated incident reporting, status tracking, technician scheduling, asset and inventory management. The citizen portal accepts reports through a map; managers review and dispatch work; technicians carry it out. The team used an iterative Unified Process guided by use cases. The report identifies field adoption, connectivity, GPS accuracy and demand spikes as risks.",
+    "keywords": "problem objectives problematique goals scope scope stakeholders risks limits citizen portal gestion",
+    "asset": "report"
+  },
+  {
+    "id": "municipal-workflow",
+    "title": "SGII · Reporting and dispatch workflow",
+    "source": "Municipal intervention management · PDF pp. 10–12, 21–22",
+    "topic": "software",
+    "text": "Citizens select the problem type, describe it, confirm the location on the Leaflet map and submit a report. The request starts as RECU. A dispatcher can choose a recommendation or assign a technician manually, set priority and validate the decision. The system creates an intervention and updates the request status to EN_COURS.",
+    "keywords": "submit report issue incident follow status citizen request workflow submit location signaler suivi affecter validation validation"
+  },
+  {
+    "id": "municipal-architecture",
+    "title": "SGII · Application architecture and deployment",
+    "source": "Municipal intervention management · PDF pp. 13, 21, 23",
+    "topic": "software",
+    "text": "The implemented stack described in the report is Angular 17, Tailwind CSS and Leaflet, with Java 21, Spring Boot 3.x, Spring Data MongoDB and MongoDB 7.0. Nginx serves the Angular build and forwards /api requests to Tomcat. This is the report’s deployment architecture; it does not establish adoption by a municipality.",
+    "keywords": "stack technologies nginx deploy deployment deploiement proxy tomcat api front backend architecture tailwind leaflet municipal"
+  },
+  {
+    "id": "municipal-data",
+    "title": "SGII · MongoDB schema and indexes",
+    "source": "Municipal intervention management · PDF pp. 16–20",
+    "topic": "software",
+    "text": "The report documents seven MongoDB collections: users, technicians, citizen_requests, interventions, equipments, supplies and departments. Location and bounded lists are embedded; interventions reference request and technician IDs to keep histories from growing inside profile documents. The documented indexes include 2dsphere for proximity, a compound technician specialty and availability index, and a request status index.",
+    "keywords": "schema database data collections index indexing indexation geospatial proximity distance geographic spatial embedding referencing index composé specialty availability disponibilite"
+  },
+  {
+    "id": "municipal-assignment",
+    "title": "SGII · Technician assignment logic",
+    "source": "Municipal intervention management · PDF pp. 20, 22",
+    "topic": "software",
+    "text": "The module called Planification IA is described as a rules-based, multicriteria assignment process. It filters technicians by the specialty required for the incident and by their current availability, using a compound MongoDB index. The dispatcher can review the recommendation or assign someone manually. The implementation section does not document a trained ML model, an LLM or a distance-ranking formula.",
+    "keywords": "algorithm ai machine learning model llm matching assign assignment assignment affectation planification rules rules-based disponibilite competence distance selection"
+  },
+  {
+    "id": "municipal-security",
+    "title": "SGII · Authentication and access",
+    "source": "Municipal intervention management · PDF pp. 9, 22–23",
+    "topic": "software",
+    "text": "The report documents stateless JWT authentication, BCrypt password hashing and Angular AuthGuard and RoleGuard for client-side routes. The requirements also list role-based access control. The Nginx reverse proxy serves the UI and forwards API traffic. The report does not establish a third-party security audit.",
+    "keywords": "jwt bcrypt rbac guards security password auth securite authentification roles permissions municipal"
+  },
+  {
+    "id": "municipal-evaluation",
+    "title": "SGII · Reported performance and future work",
+    "source": "Municipal intervention management · PDF pp. 21, 24",
+    "topic": "software",
+    "text": "The report describes an administrative map using optimized markers and reports response times below 200 ms with 10,000 records and a tenfold read improvement. It does not specify a reproducible benchmarking protocol. Offline mobile use for technicians, push notifications and predictive maintenance are listed as future work.",
+    "keywords": "latency benchmark performance results metriques measured test offline mobile push predictive validation future evaluation results overclaim"
+  }
+]

@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-13",
+  "method": "TF-IDF nearest centroid; manually authored bilingual smoke set; not independently collected",
+  "total": 22,
+  "correct": 22,
+  "results": [
+    {
+      "question": "Where are you studying for your degree?",
+      "expected": "profile",
+      "predicted": "profile",
+      "score": 0.2312339627026881,
+      "margin": 0.2312339627026881,
+      "correct": true
+    },
+    {
+      "question": "Quel est votre parcours universitaire ?",
+      "expected": "profile",
+      "predicted": "profile",
+      "score": 0.2312339627026881,
+      "margin": 0.2312339627026881,
+      "correct": true
+    },
+    {
+      "question": "How did you forecast demand for spare parts?",
+      "expected": "mercedes",
+      "predicted": "mercedes",
+      "score": 0.2773500981126145,
+      "margin": 0.2773500981126145,
+      "correct": true
+    },
+    {
+      "question": "Explique les variations saisonnieres des ventes.",
+      "expected": "mercedes",
+      "predicted": "mercedes",
+      "score": 0.19611613513818402,
+      "margin": 0.19611613513818402,
+      "correct": true
+    },
+    {
+      "question": "What did you annotate in Roboflow?",
+      "expected": "vision",
+      "predicted": "vision",
+      "score": 0.18206099852472288,
+      "margin": 0.18206099852472288,
+      "correct": true
+    },
+    {
+      "question": "Comment as-tu detecte les lesions du lupus ?",
+      "expected": "vision",
+      "predicted": "vision",
+      "score": 0.43593990970472585,
+      "margin": 0.43593990970472585,
+      "correct": true
+    },
+    {
+      "question": "How did you combine airline data into a warehouse?",
+      "expected": "aviation",
+      "predicted": "aviation",
+      "score": 0.25400025400038095,
+      "margin": 0.25400025400038095,
+      "correct": true
+    },
+    {
+      "question": "Quels indicateurs pour les retards des vols ?",
+      "expected": "aviation",
+      "predicted": "aviation",
+      "score": 0.3110855084191276,
+      "margin": 0.3110855084191276,
+      "correct": true
+    },
+    {
+      "question": "Describe the authentication in your backend application.",
+      "expected": "software",
+      "predicted": "software",
+      "score": 0.2904818936850234,
+      "margin": 0.2904818936850234,
+      "correct": true
+    },
+    {
+      "question": "Comment fonctionne ton chatbot mobile ?",
+      "expected": "software",
+      "predicted": "software",
+      "score": 0.2904818936850234,
+      "margin": 0.2904818936850234,
+      "correct": true
+    },
+    {
+      "question": "When can you start an internship?",
+      "expected": "availability",
+      "predicted": "availability",
+      "score": 0.32558656861064833,
+      "margin": 0.32558656861064833,
+      "correct": true
+    },
+    {
+      "question": "Quelle duree de stage recherches-tu ?",
+      "expected": "availability",
+      "predicted": "availability",
+      "score": 0.32558656861064833,
+      "margin": 0.32558656861064833,
+      "correct": true
+    },
+    {
+      "question": "Do you speak German?",
+      "expected": "languages",
+      "predicted": "languages",
+      "score": 0.39223227027636803,
+      "margin": 0.39223227027636803,
+      "correct": true
+    },
+    {
+      "question": "Quel est ton niveau en anglais ?",
+      "expected": "languages",
+      "predicted": "languages",
+      "score": 0.39223227027636803,
+      "margin": 0.39223227027636803,
+      "correct": true
+    },
+    {
+      "question": "Which NVIDIA certificates have you earned?",
+      "expected": "learning",
+      "predicted": "learning",
+      "score": 0.38204724863714906,
+      "margin": 0.38204724863714906,
+      "correct": true
+    },
+    {
+      "question": "As-tu des certifications Oracle ?",
+      "expected": "learning",
+      "predicted": "learning",
+      "score": 0.38204724863714906,
+      "margin": 0.38204724863714906,
+      "correct": true
+    },
+    {
+      "question": "What is your favourite sandwich?",
+      "expected": null,
+      "predicted": null,
+      "score": 0,
+      "margin": 0,
+      "correct": true
+    },
+    {
+      "question": "What will the weather be tomorrow?",
+      "expected": null,
+      "predicted": null,
+      "score": 0,
+      "margin": 0,
+      "correct": true
+    },
+    {
+      "question": "Tell me something",
+      "expected": null,
+      "predicted": null,
+      "score": 0,
+      "margin": 0,
+      "correct": true
+    },
+    {
+      "question": "Compare NVIDIA certificates and German languages",
+      "expected": null,
+      "predicted": null,
+      "score": 0.2773500981126146,
+      "margin": 0.007201897867623486,
+      "correct": true
+    },
+    {
+      "question": "How do you organise teamwork?",
+      "expected": null,
+      "predicted": null,
+      "score": 0,
+      "margin": 0,
+      "correct": true
+    },
+    {
+      "question": "Describe your Power BI dashboards",
+      "expected": "mercedes",
+      "predicted": "mercedes",
+      "score": 0.2773500981126145,
+      "margin": 0.2773500981126145,
+      "correct": true
+    }
+  ]
+}
