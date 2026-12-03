@@ -1,45 +1,35 @@
 # Ask Omar
 
-A local first version of Omar Alouche's conversational portfolio. React, TypeScript and Vinext, prepared for Sites hosting but not published. The earlier Python/PostgreSQL architecture remains a possible later expansion; this release uses server-side TypeScript and a small curated evidence collection.
+A bilingual conversational portfolio built with TypeScript, React and Cloudflare Workers. Ask a question in English or French to explore my software engineering, machine learning and business intelligence projects. The assistant retrieves relevant portfolio material and points you to the sources behind its answers.
 
-## Run
+[Try Ask Omar](https://ask-omar-portfolio.omar-alouche-ai.workers.dev)
 
-Node 22.18+ required. Run `npm run dev` after dependency installation. `npm run build` creates the Cloudflare Worker build. Server keys are documented in `.env.example`; for local development use an ignored `.dev.vars`. Configure production keys as Sites runtime secrets. Never paste secrets into chat or commit them.
+Try asking **"How did you forecast spare-parts sales?"** or **"Comment as-tu évalué tes modèles de vision ?"**. Then ask to see the report or demo for that project.
 
-## What works
+## How a question gets answered
 
-- Responsive portfolio, project details and evidence dialogs.
-- English/French responses and follow-up retrieval context.
-- Local keyword retrieval and curated excerpts without paid credentials.
-- Free bilingual TF-IDF topic classification, with typed decisions and abstention; Jev-inspired, not a TypeSafe model.
-- Optional Jev routing via its official System One API, enabled only with `ROUTER_PROVIDER=jev` and a key. Default routing makes no TypeSafe calls even when a key is present.
-- Optional Claude generation using retrieved evidence, with explicit preview/fallback status.
-- Local job-description technology comparison; no invented fit percentage.
+I used a Jev-inspired decision model to separate *which project the question is about* from *what the documents say about it*.
 
-API adapters require credentials for live integration testing. Jev is not a security boundary: typed decisions can still be wrong. Evidence cards are retrieved context, not proof every generated claim is correct.
+1. With Cloudflare routing enabled, Clef-flash chooses among the known portfolio topics or returns `unknown`. The app checks the choice and confidence score before using them.
+2. A score below 0.65, an invalid response or a provider failure triggers the local bilingual TF-IDF router. That router can also abstain when two topics score too closely.
+3. The retrieval layer searches curated project evidence and document passages. Optional generation uses that evidence to compose a reply. Local retrieval works without model credentials.
 
-## Sources and privacy
-
-For local document retrieval, run `python scripts/index-pfe.py "<path to pfe>"` with `pypdf` installed, then start or restart the preview. The script extracts selected pages from the general CV and two project reports into `lib/pfe.local.json` (ignored by Git). It reads no identity records, transcripts, or certificate scans. The chat ranks passages by term overlap, returns at most two document excerpts with page references, and supplies those excerpts to the existing optional generator. Without a generation key, excerpts retain the source language. Re-run the script after updating the documents. Review the selected pages again before distributing a build containing the local index.
-
-`lib/profile.ts` contains selected public-facing facts from Omar's CV, main.tex, and supplied project accounts, checked November 13, 2026. The reference folder remains read-only. No certificate scans, academic transcripts, identity documents or employer datasets are copied. The portrait is Omar's supplied image. Selected certifications are not the complete certification record.
-
-Conversation state lives in browser memory, not localStorage or an application database. Enabled providers receive questions and curated evidence; hosting/providers may retain operational logs. The private Sites audience supplies access control. Before public release add deployment-level rate limits, cost caps, abuse protection and a reviewed privacy notice. There are no write tools, email-sending tools, raw-file access or arbitrary URL fetch tools.
+Start with [the routing and chat logic](lib/chat.ts), [the local classifier](lib/local-router.ts), or [document retrieval](lib/passages.ts).
 
 ## Evaluation
 
-`node --experimental-strip-types tests/evaluate-router.ts` writes `docs/local-router-evaluation.json`. The initial 22 manually authored English/French smoke cases produced 22 expected decisions, including abstentions. This small developer-authored set is not independent evidence of production accuracy. The vocabulary and examples are in `lib/local-router.ts`; no external model weights or paid services are needed.
+The [recorded local-router evaluation](docs/local-router-evaluation.json) matched the expected decision on all 22 hand-written English and French examples, including questions where the router should abstain. These examples check specific behaviors. Performance on independently collected visitor questions remains unmeasured.
 
-The classifier uses normalized TF-IDF class vectors, accepting cosine similarity >= 0.15 only when the lead over the second class is >= 0.05. These scores are not calibrated probabilities. Unknown vocabulary, negation and complex multi-topic questions remain limitations. Abstention means the classifier does not override the existing keyword retrieval, not that the entire chat must refuse to answer. Test with real recruiter questions before making broader claims.
+The [chat tests](tests/chat.test.ts) exercise retrieval, follow-ups, low confidence and provider failures using fixtures.
 
-`node --experimental-strip-types --test tests/chat.test.ts` covers retrieval, abstention, private queries, French output, Jev request/response contract, low confidence and provider failures. These are fixture-based tests, not live model benchmarks.
+## Run locally
 
-## Next
+Use Node.js 22.18 or later. From the project root:
 
-Connect provider keys and evaluate live calls; review profile content; benchmark semantic retrieval against the keyword baseline; add public-release limits; then integrate working project demos and voice.
+```sh
+npm ci
+npm test
+npm run dev
+```
 
-## API references
-
-- https://docs.typesafe.ai/api/system-one
-- https://docs.typesafe.ai/introduction/quickstart
-- https://platform.claude.com/docs/en/api/messages/create
+To produce the Worker build, run `npm run build`. To try Clef-flash locally, set `ROUTER_PROVIDER=clef`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in an ignored `.dev.vars` file. With an external provider enabled, questions and the context needed for that request may be sent to that provider.
