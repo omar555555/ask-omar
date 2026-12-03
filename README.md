@@ -32,4 +32,6 @@ npm test
 npm run dev
 ```
 
+Local checkouts load project videos, certificates and reports from the public portfolio host. An internet connection is required to view them. For a deployment replacing that host, provide the original public media in `public/media/` before building.
+
 To produce the Worker build, run `npm run build`. To try Clef-flash locally, set `ROUTER_PROVIDER=clef`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` in an ignored `.dev.vars` file. With an external provider enabled, questions and the context needed for that request may be sent to that provider.

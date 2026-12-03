@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
@@ -25,12 +26,12 @@ export function PersonalHome({ fr }: { fr: boolean }) {
           : "Sports taught me to show up consistently, even when progress is hard to see. I bring those habits to my work. I try different ways to solve a problem, test what I build and keep working on the details until it does what it needs to do."}</p>
         <div className="personal-thumbs" aria-label={fr ? "Choisir une photo" : "Choose a photo"}>
           {photos.map((item, index) => <button key={item.file} type="button" aria-pressed={active === index} aria-label={fr ? item.fr : item.en} onClick={() => setActive(index)}>
-            <img src={"/media/" + item.file} alt="" loading="lazy" width="64" height="72"/>
+            <Image unoptimized src={"/media/" + item.file} alt="" loading="lazy" width="64" height="72"/>
           </button>)}
         </div>
       </div>
       <figure className="personal-gallery">
-        <img key={photo.file} src={"/media/" + photo.file} alt={photo.alt} loading="lazy" width="960" height="1280"/>
+        <Image unoptimized key={photo.file} src={"/media/" + photo.file} alt={photo.alt} loading="lazy" width="960" height="1280"/>
         <figcaption>
           <span aria-live="polite">{fr ? photo.fr : photo.en} <span className="gallery-count">{active + 1} / {photos.length}</span></span>
           <div>

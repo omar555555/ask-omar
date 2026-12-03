@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 export function HomeProjects({ fr, ask }: { fr: boolean; ask: (question: string) => void }) {
@@ -16,7 +17,7 @@ export function HomeProjects({ fr, ask }: { fr: boolean; ask: (question: string)
             <video controls playsInline preload="none" poster="/media/airline-bi-poster.webp" src="/media/airline-bi.mp4" aria-label={fr ? "Démonstration du projet BI aérienne" : "Airline BI project walkthrough"}/>
             <details>
               <summary>{fr ? "Voir le schéma de l’entrepôt" : "View the warehouse schema"}</summary>
-              <a href="/media/airline-schema.png" target="_blank" rel="noreferrer"><img src="/media/airline-schema.png" alt={fr ? "Schéma en étoile de l’entrepôt de données des vols" : "Star schema for the flight data warehouse"} width="1152" height="648" loading="lazy"/></a>
+              <a href="/media/airline-schema.png" target="_blank" rel="noreferrer"><Image unoptimized src="/media/airline-schema.png" alt={fr ? "Schéma en étoile de l’entrepôt de données des vols" : "Star schema for the flight data warehouse"} width="1152" height="648" loading="lazy"/></a>
               <p>{fr ? "Présentation du projet, page 7." : "Project presentation, page 7."}</p>
             </details>
           </div>
@@ -30,7 +31,7 @@ export function HomeProjects({ fr, ask }: { fr: boolean; ask: (question: string)
           </div>
           <div className="home-case-media">
             <video controls playsInline preload="none" poster="/media/mercedes-bi-poster.webp" src="/media/mercedes-bi-walkthrough.mp4" aria-label={fr ? "Démonstration Power BI Mercedes-Benz" : "Mercedes-Benz Power BI walkthrough"}/>
-            <details><summary>{fr ? "Voir la page Analyse IA" : "View the AI Analysis dashboard"}</summary><a href="/media/mercedes-ai-analysis.png"><img src="/media/mercedes-ai-analysis.png" alt="Power BI · Analyse IA" loading="lazy"/></a></details>
+            <details><summary>{fr ? "Voir la page Analyse IA" : "View the AI Analysis dashboard"}</summary><a href="/media/mercedes-ai-analysis.png"><Image unoptimized width={1120} height={630} src="/media/mercedes-ai-analysis.png" alt="Power BI · Analyse IA" loading="lazy"/></a></details>
           </div>
         </article>
         <article className="home-case home-case-feature">
@@ -52,7 +53,7 @@ export function HomeProjects({ fr, ask }: { fr: boolean; ask: (question: string)
           </div>
           <div className="home-case-media">
             <video controls playsInline preload="none" poster="/media/defense-stack.png" src="/media/defense-scheduling.mp4" aria-label={fr ? "Démonstration du projet de soutenances" : "Academic defense scheduling demo"}/>
-            <details><summary>{fr ? "Voir les cinq microservices" : "View the five microservices"}</summary><a href="/media/defense-services.png"><img src="/media/defense-services.png" alt={fr ? "Responsabilités des cinq microservices, diapositive 6" : "Responsibilities of the five microservices, slide 6"} loading="lazy"/></a></details>
+            <details><summary>{fr ? "Voir les cinq microservices" : "View the five microservices"}</summary><a href="/media/defense-services.png"><Image unoptimized width={1087} height={351} src="/media/defense-services.png" alt={fr ? "Responsabilités des cinq microservices, diapositive 6" : "Responsibilities of the five microservices, slide 6"} loading="lazy"/></a></details>
             <a href="/media/defense-scheduling.pptx">{fr ? "Télécharger la présentation (PPTX)" : "Download the presentation (PPTX)"} <ArrowUpRight size={16}/></a>
           </div>
         </article>

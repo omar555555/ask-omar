@@ -1,6 +1,8 @@
 "use client";
+import Image from "next/image";
+import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
-import {ArrowUpRight,ArrowUp,ArrowDown,ArrowRight,MessageCircle,Layers,Briefcase,Code2,Link2,Mail,Plus,Check,ChevronRight,Globe,MapPin,ShieldCheck,FileText,X} from "lucide-react";
+import {ArrowUpRight,ArrowUp,ArrowDown,ArrowRight,Plus,Check,FileText,X} from "lucide-react";
 import {evidence,type Lang} from "../lib/profile";
 import {matchJob} from "../lib/chat";
 import type { PortfolioMedia } from "../lib/media";
@@ -13,7 +15,7 @@ function ReplyMedia({sources}: {sources: Reply["sources"]}) {
  if (!media.length) return null;
  return <div className="reply-media">{media.map(asset=><figure key={asset.url}>
   {asset.kind === "video" && <video controls playsInline preload="metadata" src={asset.url} aria-label={asset.title}/>}
-  {asset.kind === "image" && <img className={asset.url.startsWith("/media/") ? "dashboard-image" : undefined} src={asset.url} alt={asset.title} loading="lazy"/>}
+  {asset.kind === "image" && <Image unoptimized width={1120} height={630} className={asset.url.startsWith("/media/") ? "dashboard-image" : undefined} src={asset.url} alt={asset.title} style={{height:"auto"}} loading="lazy"/>}
   <figcaption><a href={asset.url} target="_blank" rel="noreferrer">{asset.title}{asset.kind === "pdf" && " (PDF)"} <ArrowUpRight size={14}/></a></figcaption>
  </figure>)}</div>;
 }
@@ -39,7 +41,7 @@ export default function Home(){
  const selectedSource=reference ?? (item && {title:item.title,source:item.source,text:item[fr?"fr":"en"]});
  return <div className="shell">
  <header className="portfolio-nav">
-  <a className="portfolio-name" href="/" onClick={event=>{event.preventDefault();setTab("home");}}>Omar Alouche</a>
+  <Link className="portfolio-name" href="/" onClick={event=>{event.preventDefault();setTab("home");}}>Omar Alouche</Link>
   <nav aria-label="Portfolio navigation">
    {[{id:"projects",title:fr?"Projets":"Projects"},{id:"chat",title:"Omar’s Consciousness"},{id:"match",title:fr?"Comparer une offre":"Role fit"},{id:"about",title:fr?"À propos":"About"}].map(link=><button key={link.id} aria-current={tab===link.id?"page":undefined} onClick={()=>setTab(link.id)}>{link.title}</button>)}
   </nav>
@@ -52,13 +54,13 @@ export default function Home(){
      <p>{fr?"Élève ingénieur en génie logiciel":"Software engineering student"}</p>
      <h1>{fr?<>Logiciel, data<br/>et IA appliquée.</>:<>Software, data<br/>and applied AI.</>}</h1>
      <p className="hero-intro">{fr?"Élève ingénieur en dernière année à l’ISIMS, actuellement en échange à la Hochschule Karlsruhe. Je conçois des projets logiciel, data et IA à partir de besoins concrets, en reliant analyse, prototypage et interfaces utiles pour les utilisateurs.":"A final-year ISIMS student currently on exchange at Hochschule Karlsruhe, I build software, data and AI projects around concrete needs. I enjoy connecting analysis, prototyping and user-facing interfaces to turn ideas into useful, testable solutions."}</p>
-     <div className="hero-actions"><button onClick={()=>setTab("projects")}>{fr?"Voir mes projets":"Explore projects"} <ArrowUpRight size={17}/></button><button onClick={()=>setTab("chat")}><img src="/omar.png" alt=""/> Omar’s Consciousness</button><a className="hero-linkedin" href="https://www.linkedin.com/in/omar-alouche-ai" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a></div>
+     <div className="hero-actions"><button onClick={()=>setTab("projects")}>{fr?"Voir mes projets":"Explore projects"} <ArrowUpRight size={17}/></button><button onClick={()=>setTab("chat")}><Image unoptimized width={433} height={577} src="/omar.png" alt=""/> Omar’s Consciousness</button><a className="hero-linkedin" href="https://www.linkedin.com/in/omar-alouche-ai" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17}/></a></div>
     </div>
     <aside className="hero-availability" aria-label={fr?"Disponibilité":"Availability"}>
-     <div className="hero-person"><img src="/omar.png" alt="Omar Alouche"/><div><strong>Omar Alouche</strong><span>{fr?"Élève ingénieur · ISIMS":"Engineering student · ISIMS"}</span></div></div>
+     <div className="hero-person"><Image unoptimized width={433} height={577} src="/omar.png" alt="Omar Alouche"/><div><strong>Omar Alouche</strong><span>{fr?"Élève ingénieur · ISIMS":"Engineering student · ISIMS"}</span></div></div>
      <div className="hero-availability-body"><div className="hero-availability-heading"><span>{fr?"RECHERCHE PFE":"FINAL-YEAR INTERNSHIP"}</span><b>{fr?"OUVERT":"OPEN"}</b></div><dl>
-      <dt>{fr?"Début":"From"}</dt><dd>10 March 2027</dd>
-      <dt>{fr?"Durée":"Duration"}</dt><dd>{fr?"4 à 6 mois":"4–6 months"}</dd>
+      <dt>{fr?"Début":"From"}</dt><dd>{fr?"8 mars 2027":"8 March 2027"}</dd>
+      <dt>{fr?"Durée":"Duration"}</dt><dd>{fr?"6 mois":"6 months"}</dd>
       <dt>{fr?"Mobilité":"Mobility"}</dt><dd>{fr?"Mobile sans contrainte géographique":"Open to relocate anywhere"}</dd>
       <dt>{fr?"Domaines":"Focus"}</dt><dd>Software, data, AI</dd>
       <dt>{fr?"Langues":"Languages"}</dt><dd>FR C1 · EN C1 · DE B1</dd>
@@ -66,14 +68,14 @@ export default function Home(){
     </aside>
    <button className="hero-down" onClick={()=>setTab("projects")} aria-label={fr?"Voir les projets":"See selected work"}><ArrowDown size={32}/></button>
    </section>
-   <div className="portfolio-image"><img src="/omar-hero.png" alt="Omar’s personal montage of sport, film and software development" fetchPriority="high"/></div>
+   <div className="portfolio-image"><Image unoptimized width={1058} height={396} src="/omar-hero.png" alt="Omar’s personal montage of sport, film and software development" fetchPriority="high"/></div>
    <CvHome fr={fr}/>
    <PersonalHome fr={fr}/>
   </>}
   {tab==="chat"&&<section className="chat-page">
-   {messages.length===0?<><div className="intro"><img className="chat-portrait" src="/omar.png" alt="Omar Alouche"/><div className="intro-copy"><h1>Omar’s Consciousness</h1><p>{fr?"Posez une question sur mes projets, mon expérience ou ma disponibilité.":"Ask about my projects, experience, or internship availability."}</p></div></div>
+   {messages.length===0?<><div className="intro"><Image unoptimized width={433} height={577} className="chat-portrait" src="/omar.png" alt="Omar Alouche"/><div className="intro-copy"><h1>Omar’s Consciousness</h1><p>{fr?"Posez une question sur mes projets, mon expérience ou ma disponibilité.":"Ask about my projects, experience, or internship availability."}</p></div></div>
    <div className="prompts"><div className="prompt-heading">{fr?"À découvrir":"Start here"}</div><div className="prompt-grid">{suggestions.map(question=><button key={question} onClick={()=>send(question)}><span>{question}</span><ArrowUpRight size={16}/></button>)}</div></div>
-   </>:<div className="conversation"><div className="conversation-heading"><span className="eyebrow">Conversation</span><button onClick={()=>setMessages([])} disabled={busy}>Start fresh <Plus size={14}/></button></div><div className="messages" role="log" aria-label="Conversation" aria-live="polite">{messages.map((m,i)=><article key={i} className={`message ${m.role}`}><div className="message-author">{m.role==="user"?"YOU":<><img className="mini-avatar" src="/omar.png" alt=""/> Omar’s Consciousness</>}</div>{m.reply?.answers?.length ? m.reply.answers.map(a=><section key={a.language} lang={a.language}>{m.reply!.answers!.length>1&&<strong>{a.language==="en"?"English":"Français"}</strong>}<p>{a.text}</p></section>) : <p>{m.text}</p>}{m.reply&&<><ReplyMedia sources={m.reply.sources}/>{m.reply.sources.length>0&&<div className="source-heading">{m.reply.answers?.[0]?.language === "fr" ? "Références" : "References"}</div>}<div className="sources">{m.reply.sources.map(s=><button key={s.id} onClick={()=>setSelected(s.id)}><FileText size={12}/>{s.source}<ArrowUpRight size={12}/></button>)}</div><details className="trace"><summary>{m.reply.trace.generation}</summary><p>Routing: {m.reply.trace.router}{m.reply.trace.confidence!==null?` · confidence ${m.reply.trace.confidence.toFixed(2)} (routing only)`:""}<br/>Response time: {m.reply.trace.latencyMs} ms · Evidence: {m.reply.sources.length} profile entries.<br/>Evidence cards show retrieved context; generated statements may still need verification.</p></details></>}</article>)}{busy&&<div className="thinking"><span/><span/><span/> Preparing an answer…</div>}<div ref={bottom}/></div></div>}
+   </>:<div className="conversation"><div className="conversation-heading"><span className="eyebrow">Conversation</span><button onClick={()=>setMessages([])} disabled={busy}>Start fresh <Plus size={14}/></button></div><div className="messages" role="log" aria-label="Conversation" aria-live="polite">{messages.map((m,i)=><article key={i} className={`message ${m.role}`}><div className="message-author">{m.role==="user"?"YOU":<><Image unoptimized width={433} height={577} className="mini-avatar" src="/omar.png" alt=""/> Omar’s Consciousness</>}</div>{m.reply?.answers?.length ? m.reply.answers.map(a=><section key={a.language} lang={a.language}>{m.reply!.answers!.length>1&&<strong>{a.language==="en"?"English":"Français"}</strong>}<p>{a.text}</p></section>) : <p>{m.text}</p>}{m.reply&&<><ReplyMedia sources={m.reply.sources}/>{m.reply.sources.length>0&&<div className="source-heading">{m.reply.answers?.[0]?.language === "fr" ? "Références" : "References"}</div>}<div className="sources">{m.reply.sources.map(s=><button key={s.id} onClick={()=>setSelected(s.id)}><FileText size={12}/>{s.source}<ArrowUpRight size={12}/></button>)}</div><details className="trace"><summary>{m.reply.trace.generation}</summary><p>Routing: {m.reply.trace.router}{m.reply.trace.confidence!==null?` · confidence ${m.reply.trace.confidence.toFixed(2)} (routing only)`:""}<br/>Response time: {m.reply.trace.latencyMs} ms · Evidence: {m.reply.sources.length} profile entries.<br/>Evidence cards show retrieved context; generated statements may still need verification.</p></details></>}</article>)}{busy&&<div className="thinking"><span/><span/><span/> Preparing an answer…</div>}<div ref={bottom}/></div></div>}
    <div className="composer-area">{error&&<p role="alert" className="error">{error}</p>}<form className="composer" onSubmit={e=>{e.preventDefault();send();}}><textarea aria-label="Ask about Omar" maxLength={3000} value={input} onChange={e=>setInput(e.target.value)} placeholder={fr?"Posez une question sur mon parcours…":"What would you like to know about me?"} rows={1} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}/><button type="submit" disabled={busy||!input.trim()} aria-label="Send message"><ArrowUp size={22}/></button></form><div className="composer-foot"><span>{fr?"Assistant IA fondé sur le portfolio d’Omar.":"AI assistant based on Omar’s portfolio."}</span></div></div>
   </section>}
   {tab==="projects"&&<HomeProjects fr={fr} ask={send}/>} 
